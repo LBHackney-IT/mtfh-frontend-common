@@ -11,13 +11,13 @@
     "lintfix": "eslint lib --ext js,ts,tsx --fix",
     "format": "prettier --write .",
     "check-format": "prettier --check .",
-    "test": "cross-env BABEL_ENV=test TZ=utc jest --passWithNoTests --coverage",
+    "test": "cross-env BABEL_ENV=test TZ=utc jest --passWithNoTests --runInBand --coverage",
     "test:ci": "cross-env BABEL_ENV=test TZ=utc jest --passWithNoTests --runInBand --coverage",
     "watch-tests": "cross-env BABEL_ENV=test TZ=utc jest --watch"
   },
   "husky": {
     "hooks": {
-      "pre-commit": "pretty-quick --staged && concurrently yarn:test yarn:lint",
+      "pre-commit": "pretty-quick --staged && yarn lint && yarn test",
       "pre-push": "yarn test"
     }
   },
