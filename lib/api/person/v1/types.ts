@@ -41,6 +41,18 @@ export interface Language {
   isPrimary: boolean;
 }
 
+export interface AdditionalNeedCodeValue {
+  code: string;
+  value: string;
+}
+
+export interface AdditionalNeed {
+  category: AdditionalNeedCodeValue;
+  attribute: AdditionalNeedCodeValue;
+  attributeValue: AdditionalNeedCodeValue;
+  isVisible: boolean;
+}
+
 export interface Person {
   id: string;
   title: PersonTitle;
@@ -57,6 +69,7 @@ export interface Person {
   tenures: TenureSummary[];
   reason: string;
   etag?: string;
+  additionalNeeds?: AdditionalNeed[] | null;
 }
 
 export interface TenureSummary {
